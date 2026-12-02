@@ -273,20 +273,29 @@ app.get("/resenas", async (req, res) => {
 app.post("/resenas", async (req, res) => {
     try {
         const {producto, cliente, calificacion, comentario, etiquetas, detalles} = req.body;
-        if (!producto || !cliente || !calificacion || !comentario) {
+        const calificacionNumero = Number(calificacion);
+        if (!producto || !cliente || !Number.isInteger(calificacionNumero) ||
+            calificacionNumero < 1 || calificacionNumero > 5 || !comentario) {
             return res
                 .status(400)
                 .json({ mensaje: "Producto, cliente, calificacion y comentario son obligatorios" });
         }
+        const etiquetasNormalizadas = Array.isArray(etiquetas)
+            ? etiquetas
+            : typeof etiquetas === "string"
+                ? etiquetas.split(",").map((etiqueta) => etiqueta.trim()).filter(Boolean)
+                : [];
+
         const nuevaResena = new Resena({
             productoId: producto,
             cliente,
-            calificacion: Number(calificacion),
+            calificacion: calificacionNumero,
             comentario,
-            etiquetas: {
+            etiquetas: etiquetasNormalizadas,
+            detalles: {
                 pros: detalles?.pros || "",
                 contras: detalles?.contras || ""
-            },
+            }
         });
         const resenaGuardada = await nuevaResena.save();
         res.status(201).json({
@@ -301,20 +310,25 @@ app.post("/resenas", async (req, res) => {
 });
 
 // 10. Actualizar una reseña existente por su_id (UPDATE)
-app.put("/resen as/:id", async (req, res) => {
+app.put("/resenas/:id", async (req, res) => {
     try {
         const id = req.params.id;
         const { producto, cliente, calificacion, comentario, etiquetas, detalles } = req.body;
-
+        const calificacionNumero = Number(calificacion);
+        const etiquetasNormalizadas = Array.isArray(etiquetas)
+            ? etiquetas
+            : typeof etiquetas === "string"
+                ? etiquetas.split(",").map((etiqueta) => etiqueta.trim()).filter(Boolean)
+                : [];
         const reseñaActualizada = await Resena.findByIdAndUpdate(
             id,
             {
                 productoId: producto,
                 cliente,
-                calificacion: Number(calificacion),
+                calificacion: calificacionNumero,
                 comentario,
-                etiquetas: Array.isArray(etiquetas) ? etiquetas : [],
-                detalles:{
+                etiquetas: etiquetasNormalizadas,
+                detalles: {
                     pros: detalles?.pros || "",
                     contras: detalles?.contras || ""
                 }

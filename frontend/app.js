@@ -465,10 +465,6 @@ if (btnCancelarContacto) {
     btnCancelarContacto.hidden = true;
 }
 
-
-
-
-
 // llamado inicial al cargar la pagina
 cargarProductos();
 cargarContactos();
