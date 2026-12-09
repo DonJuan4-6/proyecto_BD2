@@ -489,13 +489,27 @@ async function cargarResenas() {
     if (!listaResenas) return;
 
     try{
+        listaResenas.innerHTML = "<p style='color: #64748b;'>Cargando reseñas...</p>";
+
         const respuesta = await fetch(`${API_URL}/resenas`);
-        const resenas = await respuesta.json();
-        resenasMemoria = Array.isArray(resenas) ? resenas : [];
+        const resenas = await respuesta.json().catch(() => null);
+
+        if (!respuesta.ok) {
+            const mensaje = resenas && resenas.mensaje
+                ? resenas.mensaje
+                : `La consulta falló (${respuesta.status})`;
+            throw new Error(mensaje);
+        }
+
+        if (!Array.isArray(resenas)) {
+            throw new Error("El servidor devolvió una respuesta inválida");
+        }
+
+        resenasMemoria = resenas;
         listaResenas.innerHTML = "";
 
         if (resenasMemoria.length === 0) {
-            listaResenas.textContent =
+            listaResenas.innerHTML =
                 "<p style='color: #64748b;'>No hay reseñas registradas todavía.</p>";
             return;
         }
@@ -559,7 +573,7 @@ async function cargarResenas() {
             });
     } catch (error) {
         console.error("Error al cargar reseñas:", error);
-        listaResenas.innerHTML = `<p style='color: #dc2626;'>Error al conectar con el servidor para obtener las reseñas.</p>`;
+        listaResenas.innerHTML = `<p style='color: #dc2626;'>No se pudieron cargar las reseñas: ${error.message}</p>`;
     }
 }
 
@@ -630,26 +644,39 @@ async function cargarResenas() {
             detalles,
         };
 
+        const textoOriginalBoton = btnGuardarResena.textContent;
+        let guardada = false;
+
         try{
-            if (id) {
-                await fetch(`${API_URL}/resenas/${id}`, {
+            btnGuardarResena.disabled = true;
+            btnGuardarResena.textContent = "Guardando...";
+
+            const respuesta = id
+                ? await fetch(`${API_URL}/resenas/${id}`, {
                     method: "PUT",
                     headers: {"Content-Type": "application/json"},
                     body: JSON.stringify(datosResena),
-                });
-            } else {
-                await fetch(`${API_URL}/resenas`, {
+                })
+                : await fetch(`${API_URL}/resenas`, {
                     method: "POST",
                     headers: {"Content-Type": "application/json"},
                     body: JSON.stringify(datosResena),
                 });
+
+            const resultado = await respuesta.json().catch(() => ({}));
+            if (!respuesta.ok) {
+                throw new Error(resultado.mensaje || `La operación falló (${respuesta.status})`);
             }
 
+            guardada = true;
             cancelarEdicionResena();
-            cargarResenas();
+            await cargarResenas();
         } catch (error) {
             console.error("Error al guardar la reseña:", error);
-            alert("No se pudo guardar la reseña. Verifica que el backend este activo");
+            alert(`No se pudo guardar la reseña: ${error.message}`);
+        } finally {
+            btnGuardarResena.disabled = false;
+            btnGuardarResena.textContent = guardada ? "Guardar Reseña" : textoOriginalBoton;
         }
     });
 }
@@ -660,15 +687,21 @@ async function eliminarResena(id) {
     const confirmar = confirm("¿Deseas eliminar esta reseña de la base de datos?");
     if (!confirmar) return;
     try{
-        await fetch(`${API_URL}/resenas/${id}`, {
+        const respuesta = await fetch(`${API_URL}/resenas/${id}`, {
             method: "DELETE",
         });
+        const resultado = await respuesta.json().catch(() => ({}));
+        if (!respuesta.ok) {
+            throw new Error(resultado.mensaje || `La eliminación falló (${respuesta.status})`);
+        }
+
         if (resenaInput && resenaInput.value === id) {
             cancelarEdicionResena();
         }
-        cargarResenas();
+        await cargarResenas();
     } catch (error) {
         console.error("Error al eliminar la reseña:", error);
+        alert(`No se pudo eliminar la reseña: ${error.message}`);
     }
 }
 
