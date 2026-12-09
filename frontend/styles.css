@@ -302,6 +302,94 @@ textarea:focus {
     background-color: #fca5a5;
 }
 
+.lista-resenas {
+    display: grid;
+    gap: 16px;
+}
+
+.resena {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+.resena-encabezado,
+.resena-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+}
+
+.resena-producto {
+    color: #0f172a;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.resena-cliente,
+.resena-fecha {
+    color: #64748b;
+    font-size: 0.88rem;
+}
+
+.resena-estrellas {
+    color: #f59e0b;
+    font-size: 1.15rem;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+}
+
+.resena-comentario {
+    color: #334155;
+    line-height: 1.6;
+}
+
+.resena-detalles {
+    display: grid;
+    gap: 8px;
+}
+
+.detalle-item {
+    padding: 9px 12px;
+    border-radius: 7px;
+    font-size: 0.9rem;
+}
+
+.detalle-pros {
+    background: #ecfdf5;
+    color: #166534;
+}
+
+.detalle-contras {
+    background: #fff7ed;
+    color: #9a3412;
+}
+
+.resena-etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.etiqueta-mongo {
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.resena-footer {
+    padding-top: 10px;
+    border-top: 1px solid #e2e8f0;
+}
+
 /* --- Sección Contacto --- */
 .seccion-contacto {
     margin-top: 10px;
@@ -966,6 +1054,16 @@ main {
     .portada-visual {
         min-height: 330px;
         margin: 0 -12px;
+    }
+
+    .resena-encabezado,
+    .resena-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .resena-footer .acciones {
+        width: 100%;
     }
 
     .visual-producto-principal {

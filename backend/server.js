@@ -46,10 +46,11 @@ app.get("/", (req, res) => {
 app.get("/health", (req, res) => {
     conexion.query("SELECT 1 AS ok", (error) => {
         if (error) {
+            console.error("Error al verificar la conexión con MySQL:", error.code, error.message);
             return res.status(503).json({
                 db: "error",
                 code: error.code,
-                mensaje: error.message
+                mensaje: "No se pudo conectar con MySQL. Inicia el servicio o revisa las variables DB_* en backend/.env."
             });
         }
         res.json({ db: "ok" });
@@ -63,8 +64,16 @@ app.get("/productos", (req, res) => {
     conexion.query(sql, (error, resultados) => {
         if (error){
             console.error("Error al consultar: ", error);
-            return res.status(500).json({mensaje: 
-                "Error al consultar los productos"
+            const conexionNoDisponible = [
+                "ECONNREFUSED",
+                "ETIMEDOUT",
+                "PROTOCOL_CONNECTION_LOST"
+            ].includes(error.code);
+            return res.status(conexionNoDisponible ? 503 : 500).json({
+                code: error.code,
+                mensaje: conexionNoDisponible
+                    ? "No se pudo conectar con MySQL. Inicia el servicio o revisa las variables DB_* en backend/.env."
+                    : "Error al consultar los productos"
             });
         }
         // Retornamos el array de producto como JSON al cliente
