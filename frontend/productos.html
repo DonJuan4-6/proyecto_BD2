@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f1f5f9">
+    <meta name="theme-color" content="#ffffff">
     <meta name="description" content="Explora el catálogo de productos disponibles en Mi Tienda.">
     <title>Productos | Mi Tienda</title>
     <link rel="stylesheet" href="styles.css">
@@ -17,18 +17,25 @@
                 <a href="index.html#nosotros">Nosotros</a>
                 <a href="productos.html" aria-current="page">Productos</a>
                 <a href="resenas.html">Reseñas</a>
-                <a href="#administracion">Administración</a>
                 <a href="contacto.html">Contacto</a>
             </nav>
         </div>
     </header>
 
     <main>
+        <section class="page-hero">
+            <div class="contenedor encabezado-principal">
+                <span class="eyebrow">Catálogo Mi Tienda</span>
+                <h1>Todo lo que buscas, en un solo lugar.</h1>
+                <p>Explora nuestros productos desde una interfaz clara, rápida y fácil de usar.</p>
+            </div>
+        </section>
+
         <section class="seccion-productos" id="productos">
             <div class="contenedor">
                 <div class="seccion-titulo">
-                    <div><span class="sobrelinea">NUESTRO CATÁLOGO</span><h2>Un vistazo a la tienda</h2></div>
-                    <p>Conoce los productos disponibles y encuentra tu próximo favorito.</p>
+                    <div><span class="sobrelinea">Nuestro catálogo</span><h2>Productos disponibles</h2></div>
+                    <p>Conoce la selección actual y encuentra tu próximo favorito.</p>
                 </div>
                 <section class="tarjeta tarjeta-catalogo" aria-labelledby="tituloCatalogo">
                     <h2 class="sr-only" id="tituloCatalogo">Productos disponibles</h2>
@@ -43,62 +50,6 @@
             </div>
         </section>
 
-        <section class="seccion-administracion" id="administracion">
-            <div class="contenedor">
-                <div class="seccion-titulo">
-                    <div><span class="sobrelinea">PANEL DE CONTROL</span><h2>Administración de productos</h2></div>
-                    <p>Gestiona fácilmente el inventario de Mi Tienda.</p>
-                </div>
-                <div class="panel-tienda">
-                    <section class="tarjeta">
-                        <h2 id="tituloFormulario">Registrar producto</h2>
-
-                        <form id="formularioProducto" action="">
-                            <input type="hidden" id="productoId" value=""/>
-                            <input type="hidden" id="imagenUrlActual" value=""/>
-
-                            <div class="campo">
-                                <label for="nombre">Nombre del producto:</label>
-                                <input type="text" id="nombre" placeholder="Ej: Camiseta" required/>
-                            </div>
-
-                            <div class="campo">
-                                <label for="precio">Precio:</label>
-                                <input type="number" id="precio" step="0.1" min="0" placeholder="Ej: 250000" required/>
-                            </div>
-
-                            <div class="campo">
-                                <label for="stock">Stock (cantidad)</label>
-                                <input type="number" id="stock" step="1" min="0" placeholder="Ej: 10" required/>
-                            </div>
-
-                            <div class="campo">
-                                <label for="imagenArchivo">Imagen del producto</label>
-                                <input type="file" id="imagenArchivo" accept="image/*" class="input-archivo"/>
-                                <small class="ayuda-campo">Pudes elegir una imagen de tu galeria</small>
-                            </div>
-
-                            <!--Contenedor de vista previa  de la imagen seleccionada o actual-->
-                            <div id="contenedorVistaPrevia" class="vista-previa-contenedor" style="display: none">
-                                <img id="vistaPreviaImagen" src="" alt="Vista previa del producto"/>
-                                <span id="textoVistaPrevia">Imagen Seleccionada</span>
-                            </div>
-
-                            <div class="acciones-form">
-                                <button type="submit" id="btnGuardar" class="btn btn-guardar">Guardar Producto</button>
-                                <button type="button" id="btnCancelar" class="btn btn-cancelar">Cancelar</button>
-                            </div>
-                        </form>
-                    </section>
-
-                    <section class="tarjeta tarjeta-gestion">
-                        <h2>Lista para gestionar</h2>
-                        <p class="texto-gestion">Edita o elimina los productos registrados en tu inventario.</p>
-                        <div id="listaProductos" class="lista-productos"></div>
-                    </section>
-                </div>
-            </div>
-        </section>
     </main>
 
     <footer class="footer">

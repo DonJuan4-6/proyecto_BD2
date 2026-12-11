@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f1f5f9">
+    <meta name="theme-color" content="#ffffff">
     <meta name="description" content="Lee las reseñas de Mi Tienda.">
     <title>Reseñas | Mi Tienda</title>
     <link rel="stylesheet" href="styles.css">
@@ -17,39 +17,43 @@
                 <a href="index.html#nosotros">Nosotros</a>
                 <a href="productos.html">Productos</a>
                 <a href="resenas.html" aria-current="page">Reseñas</a>
-                <a href="productos.html#administracion">Administración</a>
                 <a href="contacto.html">Contacto</a>
             </nav>
         </div>
     </header>
 
-    <main class="contenedor">
-        <div class="encabezado-principal">
-            <h1>Reseñas y opiniones del Cliente</h1>
-            <p>Conoce la experiencia de nuestros compradores y comparte tu calificacion</p>
-        </div>
+    <main>
+        <section class="page-hero">
+            <div class="contenedor encabezado-principal">
+                <span class="eyebrow">Experiencias reales</span>
+                <h1>Opiniones que hacen crecer nuestra tienda.</h1>
+                <p>Conoce las experiencias de otros compradores y comparte tu valoración de forma sencilla.</p>
+            </div>
+        </section>
 
-        <div class="panel-tienda">
+        <section class="seccion-contenido">
+        <div class="contenedor panel-tienda">
             <!-- SECCION 1: Formulario CRUD de reseñas-->
              <section class="tarjeta" id="registroResena">
-                <h2 id="tituloFormularioResena">Registrar Reseña</h2>
+                <h2 id="tituloFormularioResena">Registrar reseña</h2>
+                <p class="texto-gestion">Cuéntanos cómo fue tu experiencia con el producto.</p>
 
                 <form id="formularioResena">
                     <!-- Campo oculto para almacenar el identificador en caso de edicion-->
                     <input type="hidden" id="resenaId" value="">
 
                     <div class="campo">
-                        <label for="resenaProducto">Nombre del producto:</label>
+                        <label for="resenaProducto">Nombre del producto</label>
                         <input type="text" id="resenaProducto" placeholder="Ej: Teclado USB Ergonómico" required>
                     </div>
 
                     <div class="campo">
-                        <label for="resenaCliente">Nombre del cliente:</label>
+                        <label for="resenaCliente">Nombre del cliente</label>
                         <input type="text" id="resenaCliente" placeholder="Ej: Laura Martínez" required>
                     </div>
 
                     <div class="campo">
-                        <label for="resenaCalificacion">Calificación (Estrellas):</label>
+                        <label for="resenaCalificacion">Calificación</label>
                         <select id="resenaCalificacion" required>
                             <option value="5"> ★★★★★ (5 - Excelente) </option>
                             <option value="4"> ★★★★☆ (4 - Muy bueno) </option>
@@ -60,22 +64,22 @@
                     </div>
 
                     <div class="campo">
-                        <label for="resenaEtiquetas">Etiquetas destacadas:</label>
+                        <label for="resenaEtiquetas">Etiquetas destacadas</label>
                         <input type="text" id="resenaEtiquetas" placeholder="Ej: Excelente calidad, Envío rápido" required>
                     </div>
 
                     <div class="campo">
-                        <label for="resenasPros">Aspectos positivos:</label>
+                        <label for="resenasPros">Aspectos positivos</label>
                         <textarea id="resenasPros" placeholder="Escribe los aspectos positivos del producto..." required></textarea>
                     </div>
 
                     <div class="campo">
-                        <label for="resenasContras">Aspectos negativos:</label>
+                        <label for="resenasContras">Aspectos negativos</label>
                         <textarea id="resenasContras" placeholder="Escribe los aspectos negativos del producto..." required></textarea>
                     </div>
 
                     <div class="campo">
-                        <label for="resenaComentario"> Opinion del Cliente</label>
+                        <label for="resenaComentario">Opinión del cliente</label>
                         <textarea id="resenaComentario" rows="3" placeholder="Escribe tu experiencia con el producto..." required></textarea>
                     </div>
 
@@ -88,18 +92,22 @@
 
             <!-- SECCION 2: Lista de reseñas-->
              <section class="tarjeta" id="listaResenas">
-                <h2>Lista de Reseñas</h2>
+                <h2>Opiniones recientes</h2>
+                <p class="texto-gestion">Lee las reseñas registradas y gestiona cada publicación.</p>
                 <div id="resenasContainer" class="lista-resenas">
                     <!-- Las reseñas se cargarán dinámicamente desde app.js -->
                 </div>
             </section>
         </div>
+        </section>
     </main>
 
 
     <footer class="footer">
         <div class="contenedor footer-contenido">
+            <a href="index.html" class="logo">Mi<strong>Tienda</strong></a>
             <p>&copy; 2026 Mi Tienda. Un espacio creado para ti.</p>
+            <a class="footer-contacto" href="contacto.html">Hablemos <span aria-hidden="true">→</span></a>
         </div>
     </footer>
     <script src="app.js"></script>
