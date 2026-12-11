@@ -50,6 +50,63 @@
             </div>
         </section>
 
+        <section class="seccion-gestion-productos" id="gestion-productos">
+            <div class="contenedor">
+                <div class="seccion-titulo">
+                    <div><span class="sobrelinea">Gestión del catálogo</span><h2>Agregar y administrar productos</h2></div>
+                    <p>Registra nuevos productos, actualiza su información o elimina los que ya no necesites.</p>
+                </div>
+                <div class="panel-tienda">
+                    <section class="tarjeta">
+                        <h2 id="tituloFormulario">Registrar producto</h2>
+                        <p class="texto-gestion">Completa los datos para añadir un producto al catálogo.</p>
+
+                        <form id="formularioProducto">
+                            <input type="hidden" id="productoId" value="">
+                            <input type="hidden" id="imagenUrlActual" value="">
+
+                            <div class="campo">
+                                <label for="nombre">Nombre del producto</label>
+                                <input type="text" id="nombre" placeholder="Ej: Teclado mecánico" required>
+                            </div>
+
+                            <div class="campo">
+                                <label for="precio">Precio</label>
+                                <input type="number" id="precio" step="0.1" min="0" placeholder="Ej: 250000" required>
+                            </div>
+
+                            <div class="campo">
+                                <label for="stock">Stock disponible</label>
+                                <input type="number" id="stock" step="1" min="0" placeholder="Ej: 10" required>
+                            </div>
+
+                            <div class="campo">
+                                <label for="imagenArchivo">Imagen del producto</label>
+                                <input type="file" id="imagenArchivo" accept="image/*" class="input-archivo">
+                                <small class="ayuda-campo">Puedes elegir una imagen desde tu dispositivo.</small>
+                            </div>
+
+                            <div id="contenedorVistaPrevia" class="vista-previa-contenedor" style="display: none">
+                                <img id="vistaPreviaImagen" src="" alt="Vista previa del producto">
+                                <span id="textoVistaPrevia">Imagen seleccionada</span>
+                            </div>
+
+                            <div class="acciones-form">
+                                <button type="submit" id="btnGuardar" class="btn btn-guardar">Guardar producto</button>
+                                <button type="button" id="btnCancelar" class="btn btn-cancelar" hidden>Cancelar</button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <section class="tarjeta tarjeta-gestion">
+                        <h2>Productos registrados</h2>
+                        <p class="texto-gestion">Edita o elimina cualquier producto del catálogo.</p>
+                        <div id="listaProductos" class="lista-productos"></div>
+                    </section>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <footer class="footer">

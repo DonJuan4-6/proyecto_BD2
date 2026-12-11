@@ -7,6 +7,20 @@ const API_URL =
 
 // ELEMENTOS DEL DOM
 const listaCatalogo = document.getElementById("listaCatalogo");
+const listaProductos = document.getElementById("listaProductos");
+const formulario = document.getElementById("formularioProducto");
+const productoId = document.getElementById("productoId");
+const imagenUrlActualInput = document.getElementById("imagenUrlActual");
+const nombreInput = document.getElementById("nombre");
+const precioInput = document.getElementById("precio");
+const stockInput = document.getElementById("stock");
+const imagenArchivoInput = document.getElementById("imagenArchivo");
+const contenedorVistaPrevia = document.getElementById("contenedorVistaPrevia");
+const vistaPreviaImagen = document.getElementById("vistaPreviaImagen");
+const textoVistaPrevia = document.getElementById("textoVistaPrevia");
+const btnGuardar = document.getElementById("btnGuardar");
+const btnCancelar = document.getElementById("btnCancelar");
+const tituloFormulario = document.getElementById("tituloFormulario");
 
 // ELEMENTOS DEL DOM CONTACTO
 const listaContactos = document.getElementById("listaContactos");
@@ -43,9 +57,31 @@ const IMAGEN_POR_DEFECTO =
         </svg>
     `);
 
+let productosMemoria = [];
+
+function convertirArchivoABase64(archivo) {
+    return new Promise((resolve, reject) => {
+        const lector = new FileReader();
+        lector.onload = () => resolve(lector.result);
+        lector.onerror = (error) => reject(error);
+        lector.readAsDataURL(archivo);
+    });
+}
+
+if (imagenArchivoInput) {
+    imagenArchivoInput.addEventListener("change", async (event) => {
+        const archivo = event.target.files[0];
+        if (!archivo) return;
+
+        vistaPreviaImagen.src = await convertirArchivoABase64(archivo);
+        textoVistaPrevia.textContent = "Imagen seleccionada";
+        contenedorVistaPrevia.style.display = "flex";
+    });
+}
+
 // 1. Funcion para consultar los productos y mostrarlos en el DOM (READ)
 async function cargarProductos() {
-    if (!listaCatalogo) return;
+    if (!listaCatalogo && !listaProductos) return;
 
     try {
         const respuesta = await fetch(`${API_URL}/productos`);
@@ -55,15 +91,17 @@ async function cargarProductos() {
         }
 
         const productos = await respuesta.json();
-        const productosCatalogo = Array.isArray(productos) ? productos : [];
-        listaCatalogo.innerHTML = "";
+        productosMemoria = Array.isArray(productos) ? productos : [];
+        if (listaCatalogo) listaCatalogo.innerHTML = "";
+        if (listaProductos) listaProductos.innerHTML = "";
 
-        if (productosCatalogo.length === 0) {
-            listaCatalogo.textContent = "Pronto encontrarás aquí nuestros productos.";
+        if (productosMemoria.length === 0) {
+            if (listaCatalogo) listaCatalogo.textContent = "Pronto encontrarás aquí nuestros productos.";
+            if (listaProductos) listaProductos.textContent = "No hay productos registrados.";
             return;
         }
 
-        productosCatalogo.forEach((producto) => {
+        productosMemoria.forEach((producto) => {
             const elemento = document.createElement("div");
             elemento.classList.add("producto");
 
@@ -79,13 +117,130 @@ async function cargarProductos() {
                         <p class="producto-precio">Precio: $${producto.precio}</p>
                         <p>Stock: ${producto.stock} unidades</p>
                     </div>
+                    <div class="acciones">
+                        <button type="button" class="btn-editar" onclick="cargarEnFormulario(${producto.id})">Editar</button>
+                        <button type="button" class="btn-eliminar" onclick="eliminarProducto(${producto.id})">Eliminar</button>
+                    </div>
                 </div>
 `;
-            listaCatalogo.appendChild(elemento);
+            if (listaCatalogo) {
+                const tarjetaCatalogo = elemento.cloneNode(true);
+                tarjetaCatalogo.querySelector(".acciones")?.remove();
+                listaCatalogo.appendChild(tarjetaCatalogo);
+            }
+            if (listaProductos) listaProductos.appendChild(elemento);
         });
     } catch (error) {
         console.error("Error al cargar productos:", error);
-        listaCatalogo.textContent = "No se pudo cargar el catálogo. Inténtalo de nuevo más tarde.";
+        const mensaje = "No se pudo cargar el catálogo. Inténtalo de nuevo más tarde.";
+        if (listaCatalogo) listaCatalogo.textContent = mensaje;
+        if (listaProductos) listaProductos.textContent = mensaje;
+    }
+}
+
+function cargarEnFormulario(id) {
+    const producto = productosMemoria.find((item) => item.id === id);
+    if (!producto) return;
+
+    productoId.value = producto.id;
+    nombreInput.value = producto.nombre;
+    precioInput.value = producto.precio;
+    stockInput.value = producto.stock;
+    imagenUrlActualInput.value = producto.imagen_url || "";
+    imagenArchivoInput.value = "";
+
+    if (producto.imagen_url) {
+        vistaPreviaImagen.src = producto.imagen_url;
+        textoVistaPrevia.textContent = "Imagen actual. Selecciona otra para reemplazarla.";
+        contenedorVistaPrevia.style.display = "flex";
+    } else {
+        contenedorVistaPrevia.style.display = "none";
+    }
+
+    tituloFormulario.textContent = "Editar producto";
+    btnGuardar.textContent = "Actualizar producto";
+    btnCancelar.hidden = false;
+    document.getElementById("gestion-productos").scrollIntoView({ behavior: "smooth" });
+    nombreInput.focus();
+}
+
+function cancelarEdicion() {
+    if (!formulario) return;
+
+    formulario.reset();
+    productoId.value = "";
+    imagenUrlActualInput.value = "";
+    contenedorVistaPrevia.style.display = "none";
+    tituloFormulario.textContent = "Registrar producto";
+    btnGuardar.textContent = "Guardar producto";
+    btnCancelar.hidden = true;
+}
+
+if (btnCancelar) btnCancelar.addEventListener("click", cancelarEdicion);
+
+if (formulario) {
+    formulario.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const id = productoId.value;
+        const archivoSeleccionado = imagenArchivoInput.files[0];
+        const textoOriginal = btnGuardar.textContent;
+
+        try {
+            btnGuardar.disabled = true;
+            btnGuardar.textContent = archivoSeleccionado ? "Subiendo imagen..." : "Guardando...";
+
+            const imagenBase64 = archivoSeleccionado
+                ? await convertirArchivoABase64(archivoSeleccionado)
+                : null;
+
+            const respuesta = await fetch(
+                id ? `${API_URL}/productos/${id}` : `${API_URL}/productos`,
+                {
+                    method: id ? "PUT" : "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        nombre: nombreInput.value,
+                        precio: precioInput.value,
+                        stock: stockInput.value,
+                        imagen_url: imagenUrlActualInput.value || null,
+                        imagenBase64
+                    })
+                }
+            );
+
+            const resultado = await respuesta.json();
+            if (!respuesta.ok) {
+                throw new Error(resultado.mensaje || "No se pudo guardar el producto.");
+            }
+
+            cancelarEdicion();
+            await cargarProductos();
+        } catch (error) {
+            console.error("Error al guardar el producto:", error);
+            alert(`No se pudo guardar el producto: ${error.message}`);
+        } finally {
+            btnGuardar.disabled = false;
+            btnGuardar.textContent = textoOriginal;
+        }
+    });
+}
+
+async function eliminarProducto(id) {
+    if (!confirm("¿Deseas eliminar este producto del catálogo?")) return;
+
+    try {
+        const respuesta = await fetch(`${API_URL}/productos/${id}`, { method: "DELETE" });
+        const resultado = await respuesta.json().catch(() => ({}));
+        if (!respuesta.ok) {
+            throw new Error(resultado.mensaje || "No se pudo eliminar el producto.");
+        }
+
+        if (productoId.value === String(id)) cancelarEdicion();
+        await cargarProductos();
+    } catch (error) {
+        console.error("Error al eliminar producto:", error);
+        alert(`No se pudo eliminar el producto: ${error.message}`);
     }
 }
 

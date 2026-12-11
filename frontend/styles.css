@@ -666,12 +666,17 @@ select:focus-visible {
 }
 
 .seccion-productos,
+.seccion-gestion-productos,
 .seccion-contenido {
     padding: 72px 0;
 }
 
 .seccion-productos {
     background: var(--fondo);
+}
+
+.seccion-gestion-productos {
+    background: #eef4fb;
 }
 
 .seccion-contenido {
@@ -698,6 +703,7 @@ select:focus-visible {
 
 /* Productos */
 .tarjeta-catalogo,
+.tarjeta-gestion,
 .panel-contacto > .tarjeta,
 .panel-tienda > .tarjeta {
     padding: 24px;
@@ -1256,6 +1262,7 @@ select {
 
     .seccion-nosotros,
     .seccion-productos,
+    .seccion-gestion-productos,
     .seccion-contenido {
         padding: 54px 0;
     }
@@ -1282,6 +1289,7 @@ select {
     }
 
     .tarjeta-catalogo,
+    .tarjeta-gestion,
     .panel-contacto > .tarjeta,
     .panel-tienda > .tarjeta {
         padding: 17px;
